@@ -1,31 +1,18 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
-#include <locale.h>
-#include <stdlib.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
-int main()
+int main(void)
 {
-    setlocale(LC_ALL, "rus");
-
-    int A, B;
-
-    printf("введите номер задания первого робота: ");
-    scanf("%d", &A);
-
-    printf("введите номер задания второго робота: ");
-    scanf("%d", &B);
-
-    // проверяем что только одно число четное
-    if ((A % 2 == 0 && B % 2 != 0) ||
-        (A % 2 != 0 && B % 2 == 0))
-    {
-        printf("роботы начинают работу одновременно\n");
-    }
-    else
-    {
-        printf("роботы не начинают работу одновременно\n");
-    }
-
-    system("pause");
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+#endif
+    int a, b;
+    puts("Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂР° Р·Р°РґР°РЅРёР№ РґРІСѓС… СЂРѕР±РѕС‚РѕРІ:");
+    if (scanf("%d%d", &a, &b) != 2) return 1;
+    int start = (a % 2 == 0) != (b % 2 == 0);
+    printf("РћРґРЅРѕРІСЂРµРјРµРЅРЅС‹Р№ СЃС‚Р°СЂС‚: %d\n", start);
     return 0;
 }
